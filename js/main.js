@@ -8,12 +8,13 @@
     document.querySelectorAll('.view').forEach(s => s.hidden = s.id !== 'view-' + v);
     document.querySelectorAll('#nav button').forEach(b => b.dataset.view === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
     $('#filters').hidden = !['overview', 'stories'].includes(v);
-    $('#crumb').textContent = TITLES[v];
+    $('#crumb').textContent = TITLES[v].toUpperCase();
+    if ($('#pageTitle')) $('#pageTitle').textContent = v === 'overview' ? 'Dashboard overview' : TITLES[v];
     document.body.classList.remove('open'); $('#scrim').hidden = true;
   }
   function status(kind, text, retry) {
     const el = $('#status');
-    el.hidden = kind === 'ok'; el.className = 'status' + (kind === 'error' ? ' error' : ''); el.textContent = text;
+    el.hidden = kind === 'ok'; el.className = 'status' + (kind === 'error' ? ' error' : ''); el.replaceChildren(document.createTextNode(text));
     if (retry) { const b = document.createElement('button'); b.className = 'btn'; b.type = 'button'; b.textContent = 'Retry'; b.onclick = retry; el.append(b); }
   }
   // A newer request cancels the older one, so a slow response can never overwrite fresh data.
@@ -33,11 +34,11 @@
       status('error', e.message, () => load(true));
     }
   }
-  function setTheme(t) { document.documentElement.dataset.theme = t; try { localStorage.setItem('hn-theme', t); } catch {} }
+  function setTheme(t) { document.documentElement.dataset.theme = t; try { localStorage.setItem('hn-theme', t); } catch { } }
 
   function start() {
     WB.dashboard; WB.table.init(); WB.live.init(); WB.filters.init(() => load());
-    let saved = null; try { saved = localStorage.getItem('hn-theme'); } catch {}
+    let saved = null; try { saved = localStorage.getItem('hn-theme'); } catch { }
     if (saved) setTheme(saved);
     document.querySelectorAll('#nav button').forEach(b => b.onclick = () => showView(b.dataset.view));
     $('#collapse').onclick = () => document.body.classList.toggle('collapsed');
@@ -46,6 +47,7 @@
     $('#theme').onclick = () => { setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); if (WB.data) WB.dashboard.render(WB.data.items); };
     $('#refresh').onclick = () => { WB.api.clear(); load(true); };
     $('#globalSearch').onsubmit = e => { e.preventDefault(); showView('stories'); WB.table.setQuery($('#gq').value); };
+    document.querySelector('[data-go-stories]')?.addEventListener('click', () => showView('stories'));
     showView('overview'); load();
   }
   start();

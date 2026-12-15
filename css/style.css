@@ -1,16 +1,144 @@
-:root{--bg:#f4f6fa;--card:#fff;--text:#0f1f3d;--muted:#5b6b85;--border:#dbe1ec;--accent:#c2410c;--accent-t:#fdeee4;--err:#b42318;--side:#0f1f3d}
-[data-theme=dark]{--bg:#0b1220;--card:#131c2e;--text:#e8edf6;--muted:#9fb0cb;--border:#26324a;--accent:#ff8a4c;--accent-t:#3a2418;--err:#ff8a80;--side:#0a101c}
-*{box-sizing:border-box}
-body{margin:0;font:15px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh}
-h1{font-size:1.15rem;margin:0}h2{font-size:1.05rem;margin:0 0 .75rem}
-a{color:var(--accent)}code{background:var(--accent-t);padding:0 .3em;border-radius:3px}
-.muted{color:var(--muted)}.small{font-size:.85rem}.error{color:var(--err);margin:.25rem 0 0}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-input,select,.btn{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:6px;padding:.45rem .65rem}
-input{width:100%}
-.btn{cursor:pointer;transition:background .15s,border-color .15s}
-.btn:hover{border-color:var(--accent)}.btn:disabled{opacity:.5;cursor:not-allowed}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-[data-theme=dark] .btn.primary{color:#0b1220}
-.btn.icon{width:2.3rem;padding:.45rem 0;text-align:center}
+:root {
+    --bg: #f5f7fa;
+    --card: #fff;
+    --text: #282d36;
+    --muted: #858d99;
+    --border: #e6e9ee;
+    --accent: #2784c7;
+    --accent-t: #eaf4fb;
+    --side: #f4f5f7;
+    --green: #51ae76;
+    --shadow: 0 2px 12px #26384b09
+}
+
+[data-theme=dark] {
+    --bg: #101621;
+    --card: #172130;
+    --text: #e8edf5;
+    --muted: #98a7ba;
+    --border: #2b384b;
+    --accent: #58aee8;
+    --accent-t: #1e3447;
+    --side: #121a26;
+    --green: #67c58c;
+    --shadow: 0 2px 14px #0003
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif
+}
+
+h1,
+h2,
+p {
+    margin-top: 0
+}
+
+h1 {
+    font-size: 21px;
+    letter-spacing: -.04em;
+    margin: 1px 0 0
+}
+
+h2 {
+    font-size: 16px;
+    letter-spacing: -.02em;
+    margin: 2px 0
+}
+
+p {
+    margin-bottom: .5rem
+}
+
+a {
+    color: var(--accent)
+}
+
+code {
+    background: var(--accent-t);
+    padding: 2px 4px;
+    border-radius: 4px
+}
+
+.sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0)
+}
+
+:focus-visible {
+    outline: 3px solid #2784c788;
+    outline-offset: 2px
+}
+
+.muted {
+    color: var(--muted)
+}
+
+.small {
+    font-size: 12px
+}
+
+input,
+select,
+.btn {
+    font: inherit;
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 10px
+}
+
+input {
+    min-width: 0
+}
+
+.btn {
+    cursor: pointer
+}
+
+.btn:hover {
+    border-color: var(--accent)
+}
+
+.btn:disabled {
+    opacity: .5
+}
+
+.btn.primary {
+    background: var(--accent);
+    color: white
+}
+
+.icon {
+    width: 36px;
+    height: 36px;
+    padding: 0
+}
+
+.status {
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    background: var(--accent-t);
+    border-radius: 7px
+}
+
+.status[hidden] {
+    display: none
+}
+
+.status.error {
+    color: #a52c2c
+}

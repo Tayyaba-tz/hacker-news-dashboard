@@ -1,10 +1,147 @@
-@media (max-width:1100px){}
-@media (max-width:860px){
-  .sidebar{position:fixed;z-index:50;left:0;transform:translateX(-100%);width:250px!important;transition:transform .2s}
-  body.open .sidebar{transform:none}body.collapsed .lbl{display:inline}
-  #collapse{display:none}.menu{display:inline-block}
-  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40}
-  .gsearch{width:100%;order:5}.main{padding:0 .8rem 2rem}
-  .chartbox{height:280px}.cardhead input{width:100%}
+@media(max-width:1050px) {
+    .dashboard-layout {
+        grid-template-columns: minmax(0, 1fr) 195px
+    }
+
+    .main {
+        padding-left: 18px;
+        padding-right: 18px
+    }
+
+    .lower-grid {
+        grid-template-columns: 1fr 1fr
+    }
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@media(max-width:820px) {
+    .dashboard-layout {
+        grid-template-columns: 1fr
+    }
+
+    .metrics-rail {
+        order: -1
+    }
+
+    .kpis {
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+    }
+
+    .updated {
+        display: none
+    }
+
+    .sidebar {
+        width: 205px;
+        min-width: 205px
+    }
+
+    .main {
+        width: calc(100% - 205px)
+    }
+}
+
+@media(max-width:650px) {
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        transform: translateX(-105%);
+        width: 255px !important;
+        min-width: 255px !important;
+        box-shadow: 0 10px 30px #0003;
+        transition: transform .2s
+    }
+
+    body.open .sidebar {
+        transform: translateX(0)
+    }
+
+    #collapse {
+        display: none
+    }
+
+    .menu {
+        display: grid
+    }
+
+    .scrim {
+        position: fixed;
+        inset: 0;
+        background: #0007;
+        z-index: 40
+    }
+
+    .main,
+    body.collapsed .main {
+        width: 100%;
+        padding: 0 12px 16px
+    }
+
+    .topbar {
+        min-height: 66px;
+        flex-wrap: wrap;
+        margin-bottom: 12px
+    }
+
+    .heading h1 {
+        font-size: 17px
+    }
+
+    .gsearch {
+        order: 5;
+        width: 100%;
+        margin-bottom: 8px
+    }
+
+    .refresh-btn {
+        font-size: 0
+    }
+
+    .filterbar {
+        display: block
+    }
+
+    .filterbar .field {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 8px
+    }
+
+    .filterbar .field label {
+        margin: 0
+    }
+
+    .kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    .chartbox {
+        height: 230px
+    }
+
+    .lower-grid {
+        grid-template-columns: 1fr
+    }
+
+    .lower-card {
+        min-height: 0
+    }
+
+    .tablewrap.tall {
+        max-height: 65vh
+    }
+
+    .card {
+        padding: 13px;
+        margin-bottom: 10px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important
+    }
+}

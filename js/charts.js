@@ -1,7 +1,7 @@
 // Chart.js wrappers. Each chart is created once and then updated in place.
 WB.charts = (() => {
   const inst = {};
-  const PAL = ['#c2410c', '#1d5fd1', '#12936b', '#b0338a', '#6b7280'];
+  const PAL = ['#2784c7', '#d6a15b', '#8665a8', '#55ae79', '#a1a9b4'];
   function upsert(id, type, labels, datasets, options = {}) {
     const css = getComputedStyle(document.documentElement);
     Chart.defaults.color = css.getPropertyValue('--muted').trim();
@@ -20,7 +20,7 @@ WB.charts = (() => {
   function categories(counts) {
     const keys = Object.keys(counts);
     upsert('catChart', 'doughnut', keys.map(k => ({ story: 'Story', ask: 'Ask HN', show: 'Show HN', job: 'Job', poll: 'Poll' }[k])),
-      [{ data: keys.map(k => counts[k]), backgroundColor: PAL, borderWidth: 0 }], { plugins: { legend: { position: 'right' } } });
+      [{ data: keys.map(k => counts[k]), backgroundColor: keys.map((_, i) => PAL[i % PAL.length]), borderWidth: 0 }], { plugins: { legend: { position: 'right' } } });
   }
   return { topStories, categories };
 })();

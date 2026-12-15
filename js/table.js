@@ -11,7 +11,7 @@ WB.table = (() => {
     const r = WB.data.items.filter(i => !ql || WB.plain(i.title).toLowerCase().includes(ql) || (i.by || '').toLowerCase().includes(ql) || WB.domain(i).toLowerCase().includes(ql));
     r.sort((a, b) => {
       const x = val(a, key), y = val(b, key);
-      if (x == null) return 1; if (y == null) return -1;   // missing values (e.g. jobs have no score) sort last
+      if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;   // missing values (e.g. jobs have no score) sort last
       const t = key === 'time' ? -1 : 1;                   // "Age" sorts newest first when ascending
       return (typeof x === 'number' ? x - y : String(x).localeCompare(String(y))) * m * t;
     });
@@ -25,7 +25,7 @@ WB.table = (() => {
       `<th aria-sort="${k === key ? (dir === 'asc' ? 'ascending' : 'descending') : 'none'}"><button type="button" data-k="${k}">${l}${arrow(k)}</button></th>`).join('') + '</tr></thead><tbody>' +
       (r.length ? r.slice((page - 1) * SIZE, page * SIZE).map(i => {
         const href = /^https?:\/\//.test(i.url || '') ? i.url : WB.hnLink(i.id);
-        return `<tr><td>${i.rank}</td><td class="title"><a href="${esc(href)}" target="_blank" rel="noopener">${esc(WB.plain(i.title))}</a></td><td>${esc(WB.domain(i))}</td>
+        return `<tr><td>${i.rank}</td><td class="title"><a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(WB.plain(i.title || '(untitled)'))}</a><div class="table-links"><a href="${WB.hnLink(i.id)}" target="_blank" rel="noopener noreferrer">Discussion ↗</a></div></td><td>${esc(WB.domain(i))}</td>
         <td>${esc(i.by || 'N/A')}</td><td>${i.score == null ? 'N/A' : fmt(i.score)}</td><td>${i.descendants == null ? 'N/A' : fmt(i.descendants)}</td>
         <td>${WB.age(i.time)}</td><td><span class="badge">${WB.category(i)}</span></td></tr>`;
       }).join('') : '<tr><td colspan="8" class="muted">No stories match your search. Clear it or load another feed.</td></tr>') + '</tbody>';

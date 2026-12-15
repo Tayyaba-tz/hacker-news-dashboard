@@ -1,44 +1,405 @@
-.sidebar{width:232px;background:var(--side);color:#e8edf6;position:sticky;top:0;height:100vh;padding:1rem .6rem;display:flex;flex-direction:column;gap:.25rem;flex-shrink:0;transition:width .2s}
-.brand{display:flex;align-items:center;gap:.6rem;padding:.2rem .4rem 1rem;font-weight:600}
-.logo{background:var(--accent);color:#fff;border-radius:6px;padding:.15rem .4rem;font-size:.85rem}
-.sidebar nav{display:flex;flex-direction:column;gap:.2rem;flex:1}
-.sidebar nav button,.navbtn{display:flex;gap:.7rem;align-items:center;width:100%;background:none;border:0;border-left:3px solid transparent;color:inherit;font:inherit;padding:.55rem .6rem;border-radius:6px;cursor:pointer;text-align:left}
-.sidebar nav button:hover,.navbtn:hover{background:rgba(255,255,255,.08)}
-.sidebar nav button[aria-current=page]{background:rgba(255,255,255,.12);border-left-color:#ff8a4c;font-weight:600}
-body.collapsed .sidebar{width:64px}body.collapsed .lbl{display:none}
-.main{flex:1;min-width:0;padding:0 1.25rem 2rem}
-.topbar{display:flex;align-items:center;gap:.75rem;padding:.9rem 0;flex-wrap:wrap}
-.topbar h1{flex:1;min-width:8rem}.gsearch{width:220px}.menu{display:none}
-.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem 1.1rem;margin-bottom:1rem;box-shadow:0 1px 2px rgba(15,31,61,.06)}
-.cardhead{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.5rem}
-.cardhead h2{margin:0;flex:1}.cardhead input{width:200px}
-.status{padding:.6rem .9rem;border-radius:8px;margin-bottom:1rem;background:var(--accent-t);display:flex;gap:.75rem;align-items:center}
-.status.error{background:#fde8e6;color:#7a1710}.status .btn{margin-left:auto}
-.filters{display:flex;gap:2rem;align-items:flex-start;flex-wrap:wrap}
-.field{position:relative;display:flex;flex-direction:column;gap:.3rem}.field label{font-weight:600;font-size:.85rem}
-.years{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.4rem}.actions{gap:.5rem}
-.results{position:absolute;top:4.1rem;left:0;right:0;z-index:20;margin:0;padding:.25rem;list-style:none;background:var(--card);border:1px solid var(--border);border-radius:8px;box-shadow:0 8px 24px rgba(15,31,61,.18);max-height:260px;overflow:auto}
-.results button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:.4rem .5rem;border-radius:5px;cursor:pointer}
-.results button:hover{background:var(--accent-t)}.pad{padding:.5rem}
-.chips{display:flex;flex-wrap:wrap;gap:.35rem}
-.chip{background:var(--accent-t);color:var(--text);border:1px solid var(--border);border-radius:99px;padding:.15rem .6rem;font:inherit;font-size:.8rem;cursor:pointer}
-.chip:hover{border-color:var(--accent)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.75rem;margin-bottom:1rem}
-.kpi{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.8rem 1rem;display:flex;flex-direction:column}
-.kpi span{color:var(--muted);font-size:.82rem}.kpi b{font-size:1.45rem;line-height:1.3}.kpi small{color:var(--muted)}
-.chartbox{position:relative;height:340px}
-.tablewrap{overflow-x:auto}.tablewrap.tall{max-height:520px;overflow:auto}
-table{width:100%;border-collapse:collapse;font-size:.9rem}
-th,td{padding:.5rem .7rem;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
-th{position:sticky;top:0;background:var(--card)}th button{all:unset;cursor:pointer;font-weight:600}
-td.num,th.num{text-align:right}
-.pager{display:flex;gap:.75rem;align-items:center;justify-content:flex-end;margin-top:.75rem}
-.explist{list-style:none;margin:0 0 .75rem;padding:0}
-.explist li{padding:.7rem 0;border-bottom:1px solid var(--border);display:flex;gap:1rem;align-items:flex-start}
-.explist .info{flex:1}.explist p{margin:.2rem 0 0;color:var(--muted);font-size:.85rem}
-.prose{max-width:75ch}
-.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}[data-theme=dark] .chip.on{color:#0b1220}
-.chartbox.small{height:260px}
-.badge{display:inline-block;background:var(--accent-t);border:1px solid var(--border);border-radius:99px;padding:0 .5rem;font-size:.75rem;margin-right:.4rem}
-td.title{white-space:normal;min-width:260px;max-width:480px}
-.live li{display:block}
+.sidebar {
+    width: 238px;
+    min-width: 238px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    background: var(--side);
+    border-right: 1px solid var(--border);
+    padding: 20px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    z-index: 45
+}
+
+.brand {
+    height: 52px;
+    display: flex;
+    gap: 11px;
+    align-items: center;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 700
+}
+
+.brand .lbl {
+    font-size: 14px
+}
+
+.brand small {
+    display: block;
+    color: var(--muted);
+    font-size: 8px;
+    letter-spacing: .12em
+}
+
+.logo {
+    width: 32px;
+    height: 32px;
+    background: var(--accent);
+    color: white;
+    border-radius: 8px;
+    display: grid;
+    place-items: center
+}
+
+.nav-caption,
+.filterbar label,
+.cardhead small,
+.heading small,
+.rail-heading small {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .1em
+}
+
+.nav-caption {
+    padding: 17px 9px 8px
+}
+
+.sidebar nav {
+    display: grid;
+    gap: 4px
+}
+
+.sidebar nav button,
+.navbtn {
+    border: 0;
+    background: none;
+    border-radius: 7px;
+    text-align: left;
+    padding: 10px;
+    color: var(--muted);
+    cursor: pointer
+}
+
+.sidebar nav button span:first-child {
+    display: inline-block;
+    width: 24px;
+    font-size: 17px
+}
+
+.sidebar nav button[aria-current=page] {
+    background: var(--card);
+    color: var(--accent);
+    box-shadow: var(--shadow)
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid var(--border);
+    padding: 15px 8px;
+    color: var(--muted);
+    font-size: 11px
+}
+
+.sidebar-bottom i,
+.rail-heading i {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    margin-right: 7px
+}
+
+.main {
+    min-width: 0;
+    flex: 1;
+    padding: 0 clamp(18px, 2.5vw, 38px) 22px
+}
+
+.topbar {
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px
+}
+
+.heading {
+    flex: 1
+}
+
+.heading small {
+    font-size: 9px
+}
+
+.gsearch {
+    width: 240px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 0 8px
+}
+
+.gsearch input {
+    border: 0;
+    background: none;
+    width: 100%;
+    padding: 8px 0
+}
+
+.gsearch kbd {
+    font-size: 9px;
+    color: var(--muted)
+}
+
+.updated {
+    white-space: nowrap;
+    color: var(--muted);
+    font-size: 9px
+}
+
+.filterbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 16px
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px
+}
+
+.chip {
+    border: 0;
+    background: none;
+    color: var(--muted);
+    padding: 6px 11px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 11px
+}
+
+.chip.on {
+    background: var(--accent);
+    color: #fff
+}
+
+.field select {
+    padding: 6px
+}
+
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: 16px
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 17px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow)
+}
+
+.cardhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px
+}
+
+.cardhead p {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 3px 0
+}
+
+.chartbox {
+    height: 290px;
+    position: relative
+}
+
+.chartbox.small {
+    height: 175px
+}
+
+.lower-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 14px
+}
+
+.lower-card {
+    min-width: 0;
+    min-height: 270px
+}
+
+.lower-card ol {
+    padding-left: 30px;
+    color: var(--muted)
+}
+
+.lower-card li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 11px
+}
+
+.lower-card li a {
+    color: var(--text);
+    font-weight: 600
+}
+
+.text-link {
+    border: 0;
+    background: none;
+    color: var(--accent);
+    cursor: pointer
+}
+
+.footnote-card {
+    font-size: 10px;
+    color: var(--muted);
+    padding: 10px 14px
+}
+
+.metrics-rail {
+    min-width: 0
+}
+
+.rail-heading {
+    height: 47px
+}
+
+.rail-heading h2 {
+    font-size: 14px
+}
+
+.kpis {
+    display: grid;
+    gap: 8px
+}
+
+.kpi {
+    min-height: 82px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--card);
+    box-shadow: var(--shadow)
+}
+
+.kpi span {
+    color: var(--muted);
+    font-size: 10px
+}
+
+.kpi b {
+    font-size: 22px;
+    line-height: 1.3
+}
+
+.kpi small {
+    font-size: 9px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.tablewrap {
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 6px
+}
+
+.tablewrap.tall {
+    max-height: 70vh
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px
+}
+
+th,
+td {
+    padding: 9px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    white-space: nowrap
+}
+
+th {
+    position: sticky;
+    top: 0;
+    background: var(--card);
+    color: var(--muted)
+}
+
+th button {
+    all: unset;
+    cursor: pointer
+}
+
+td.title {
+    white-space: normal;
+    min-width: 210px
+}
+
+.pager {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 12px
+}
+
+.explist {
+    list-style: none;
+    padding: 0
+}
+
+.live li {
+    display: block;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0
+}
+
+.badge {
+    background: var(--accent-t);
+    color: var(--accent);
+    padding: 2px 7px;
+    border-radius: 20px
+}
+
+.prose {
+    max-width: 760px;
+    line-height: 1.8
+}
+
+.view[hidden] {
+    display: none !important
+}
+
+body.collapsed .sidebar {
+    width: 68px;
+    min-width: 68px
+}
+
+body.collapsed .sidebar .lbl,
+body.collapsed .nav-caption {
+    display: none
+}
+
+body.collapsed .main {
+    width: calc(100% - 68px)
+}

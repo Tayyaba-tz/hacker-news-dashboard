@@ -1,95 +1,152 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="light">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hacker News Dashboard</title>
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/dashboard.css">
-<link rel="stylesheet" href="css/responsive.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#f5f7fa">
+    <title>Hacker News Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
+
 <body>
-<aside id="sidebar" class="sidebar" aria-label="Main navigation">
-  <div class="brand"><span class="logo" aria-hidden="true">Y</span><span class="lbl">HN Dashboard</span></div>
-  <nav id="nav">
-    <button data-view="overview"><span aria-hidden="true">◧</span><span class="lbl">Overview</span></button>
-    <button data-view="stories"><span aria-hidden="true">▤</span><span class="lbl">Stories</span></button>
-    <button data-view="live"><span aria-hidden="true">●</span><span class="lbl">Live Activity</span></button>
-    <button data-view="about"><span aria-hidden="true">ⓘ</span><span class="lbl">About the API</span></button>
-  </nav>
-  <button id="collapse" class="navbtn" type="button" aria-label="Collapse sidebar"><span aria-hidden="true">«</span><span class="lbl">Collapse</span></button>
-</aside>
-<div id="scrim" class="scrim" hidden></div>
-
-<div class="main">
-  <header class="topbar">
-    <button id="menuBtn" class="btn icon menu" type="button" aria-label="Open navigation menu">☰</button>
-    <h1 id="crumb">Overview</h1>
-    <form id="globalSearch" class="gsearch" role="search">
-      <label class="sr" for="gq">Search stories</label>
-      <input id="gq" type="search" placeholder="Search title, author, domain…">
-    </form>
-    <span id="updated" class="muted small">Fetched: –</span>
-    <button id="refresh" class="btn" type="button">Refresh</button>
-    <button id="theme" class="btn icon" type="button" aria-label="Toggle light or dark theme">◐</button>
-  </header>
-
-  <div id="status" class="status" role="status" aria-live="polite" hidden></div>
-
-  <form id="filters" class="card filters" onsubmit="return false">
-    <div class="field"><label id="feedLbl">Story feed</label>
-      <div id="feeds" class="chips" role="group" aria-labelledby="feedLbl"></div></div>
-    <div class="field"><label for="count">Stories to load</label>
-      <select id="count"><option>20</option><option selected>30</option><option>50</option></select></div>
-  </form>
-
-  <main id="content">
-    <section id="view-overview" class="view">
-      <div id="kpis" class="kpis"></div>
-      <div class="card"><h2>Top 10 stories: points vs comments</h2>
-        <div class="chartbox"><canvas id="topChart" role="img" aria-label="Bar chart of points and comments for the ten highest-scoring stories"></canvas></div></div>
-      <div class="card"><h2>Post categories in this feed</h2>
-        <div class="chartbox small"><canvas id="catChart" role="img" aria-label="Donut chart of story, Ask HN, Show HN and job posts"></canvas></div></div>
-    </section>
-
-    <section id="view-stories" class="view" hidden>
-      <div class="card"><div class="cardhead"><h2>Stories</h2>
-        <label class="sr" for="tq">Search title, author or domain</label>
-        <input id="tq" type="search" placeholder="Title, author or domain"></div>
-        <p id="tcount" class="muted small"></p>
-        <div class="tablewrap tall"><table id="dataTable"></table></div>
-        <div class="pager"><button id="tprev" class="btn" type="button">Previous</button><span id="tpage" class="small"></span><button id="tnext" class="btn" type="button">Next</button></div></div>
-    </section>
-
-    <section id="view-live" class="view" hidden>
-      <div class="card"><div class="cardhead"><h2>Live activity</h2>
-        <span class="muted small">New items per minute: <b id="liveRate">–</b></span>
-        <button id="liveBtn" class="btn primary" type="button">Start live stream</button></div>
-        <p id="liveMsg" class="muted small">Streams new posts and comments as they are created, using Server-Sent Events. Nothing is polled.</p>
-        <ul id="liveList" class="explist live"></ul></div>
-    </section>
-
-    <section id="view-about" class="view" hidden>
-      <div class="card prose"><h2>About the API</h2>
-        <p>Data comes from the official <strong>Hacker News API</strong> (<code>https://hacker-news.firebaseio.com/v0/</code>), hosted on Firebase. It is free, read-only, needs no API key and has no documented rate limit.</p>
-        <p><strong>Two-step fetching.</strong> A feed endpoint such as <code>topstories.json</code> returns only item IDs. The dashboard slices the first 20 to 50 IDs and fetches each item with <code>item/{id}.json</code> at the same time.</p>
-        <p><strong>Deleted or dead items</strong> can come back as <code>null</code> or flagged <code>deleted</code>/<code>dead</code>. They are skipped.</p>
-        <p><strong>Categories</strong> are worked out from each item: jobs and polls by <code>type</code>, Ask HN and Show HN by the title prefix, everything else as a story.</p>
-        <p><strong>No server-side search.</strong> Search and sorting run in your browser on the loaded stories only.</p>
-        <p><strong>Near real-time.</strong> Points and comments change constantly. "Fetched" is the time of your last request; use Refresh to update. The Live Activity page streams <code>maxitem.json</code>.</p>
-        <p><a href="https://github.com/hackernews/api" target="_blank" rel="noopener">Official API documentation</a></p></div>
-    </section>
-  </main>
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="js/utils.js"></script>
-<script src="js/api.js"></script>
-<script src="js/filters.js"></script>
-<script src="js/charts.js"></script>
-<script src="js/dashboard.js"></script>
-<script src="js/table.js"></script>
-<script src="js/live.js"></script>
-<script src="js/main.js"></script>
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation"><a class="brand" href="#overview"><span
+                class="logo">Y</span><span class="lbl">Hacker News<small>INSIGHTS DASHBOARD</small></span></a>
+        <div class="nav-caption">DIRECTORIES</div>
+        <nav id="nav"><button data-view="overview" aria-current="page"><span>◫</span><span
+                    class="lbl">Dashboard</span></button><button data-view="stories"><span>▤</span><span
+                    class="lbl">Stories</span></button><button data-view="live"><span>◉</span><span class="lbl">Live
+                    activity</span></button><button data-view="about"><span>ⓘ</span><span class="lbl">About the
+                    API</span></button></nav>
+        <div class="sidebar-bottom"><i></i><span class="lbl">Public API · read only</span></div><button id="collapse"
+            class="navbtn" aria-label="Collapse sidebar">« <span class="lbl">Collapse menu</span></button>
+    </aside>
+    <div id="scrim" class="scrim" hidden></div>
+    <div class="main">
+        <header class="topbar"><button id="menuBtn" class="btn icon menu" aria-label="Open navigation menu">☰</button>
+            <div class="heading"><small>HACKER NEWS / <span id="crumb">DASHBOARD</span></small>
+                <h1 id="pageTitle">Dashboard overview</h1>
+            </div>
+            <form id="globalSearch" class="gsearch" role="search"><label class="sr" for="gq">Search
+                    stories</label><span>⌕</span><input id="gq" type="search" placeholder="Search stories…"><kbd>↵</kbd>
+            </form><span id="updated" class="updated">FETCHED: —</span><button id="refresh" class="btn">↻
+                Refresh</button><button id="theme" class="btn icon" aria-label="Toggle light or dark theme">◐</button>
+        </header>
+        <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+        <form id="filters" class="filterbar" onsubmit="return false">
+            <div><label id="feedLbl">STORY FEED</label>
+                <div id="feeds" class="chips" role="group" aria-labelledby="feedLbl"></div>
+            </div>
+            <div class="field"><label for="count">LOAD</label><select id="count">
+                    <option>20</option>
+                    <option selected>30</option>
+                    <option>50</option>
+                </select></div>
+        </form>
+        <main id="content">
+            <section id="view-overview" class="view">
+                <div class="dashboard-layout">
+                    <div class="primary-column">
+                        <section class="card">
+                            <div class="cardhead">
+                                <div><small>FEED PERFORMANCE</small>
+                                    <h2>Story engagement</h2>
+                                    <p>Points and comments across the highest-scoring stories</p>
+                                </div><span class="period-pill">● CURRENT FEED</span>
+                            </div>
+                            <div class="chartbox"><canvas id="topChart" role="img"
+                                    aria-label="Bar chart comparing story points and comments"></canvas></div>
+                        </section>
+                        <div class="lower-grid">
+                            <section class="card lower-card">
+                                <div class="cardhead">
+                                    <div><small>WHAT'S TRENDING</small>
+                                        <h2>Top stories</h2>
+                                    </div><button type="button" class="text-link" data-go-stories>View all →</button>
+                                </div>
+                                <ol id="trendList">
+                                    <li>Loading stories…</li>
+                                </ol>
+                            </section>
+                            <section class="card lower-card">
+                                <div class="cardhead">
+                                    <div><small>CONTENT MIX</small>
+                                        <h2>Post categories</h2>
+                                    </div>
+                                </div>
+                                <div class="chartbox small"><canvas id="catChart" role="img"
+                                        aria-label="Donut chart of post categories"></canvas></div>
+                            </section>
+                        </div>
+                        <div class="card footnote-card">ⓘ Metrics reflect the loaded stories in the selected Hacker News
+                            feed.</div>
+                    </div>
+                    <aside class="metrics-rail">
+                        <div class="rail-heading">
+                            <div><small>AT A GLANCE</small>
+                                <h2>Feed metrics</h2>
+                            </div><i></i>
+                        </div>
+                        <div id="kpis" class="kpis"></div>
+                    </aside>
+                </div>
+            </section>
+            <section id="view-stories" class="view" hidden>
+                <div class="card">
+                    <div class="cardhead">
+                        <div><small>BROWSE THE FEED</small>
+                            <h2>Stories</h2>
+                        </div><label class="sr" for="tq">Search title, author or domain</label><input id="tq"
+                            type="search" placeholder="Title, author or domain">
+                    </div>
+                    <p id="tcount"></p>
+                    <div class="tablewrap tall">
+                        <table id="dataTable"></table>
+                    </div>
+                    <div class="pager"><button id="tprev" class="btn">← Previous</button><span id="tpage"></span><button
+                            id="tnext" class="btn">Next →</button></div>
+                </div>
+            </section>
+            <section id="view-live" class="view" hidden>
+                <div class="card">
+                    <div class="cardhead">
+                        <div><small>REAL-TIME STREAM</small>
+                            <h2>Live activity</h2>
+                        </div><span>Items/min: <b id="liveRate">—</b></span><button id="liveBtn"
+                            class="btn primary">Start live stream</button>
+                    </div>
+                    <p id="liveMsg">Streams new posts and comments as they are created.</p>
+                    <ul id="liveList" class="explist live"></ul>
+                </div>
+            </section>
+            <section id="view-about" class="view" hidden>
+                <div class="card prose"><small>DATA SOURCE</small>
+                    <h2>About the API</h2>
+                    <p>Data comes from the official Hacker News API
+                        (<code>https://hacker-news.firebaseio.com/v0/</code>), hosted on Firebase. It is free, read-only
+                        and requires no API key.</p>
+                    <p>Feed endpoints return item IDs; selected item details are fetched and briefly cached. Deleted,
+                        dead and unavailable items are skipped.</p>
+                    <p>Categories are derived from item type and title. Search and sorting run in your browser on loaded
+                        items only.</p>
+                    <p>Live Activity streams <code>maxitem.json</code> via Server-Sent Events.</p><a
+                        href="https://github.com/HackerNews/API" target="_blank" rel="noopener noreferrer">Official API
+                        documentation ↗</a>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+    <script src="js/utils.js" defer></script>
+    <script src="js/api.js" defer></script>
+    <script src="js/filters.js" defer></script>
+    <script src="js/charts.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
+    <script src="js/table.js" defer></script>
+    <script src="js/live.js" defer></script>
+    <script src="js/main.js" defer></script>
 </body>
+
 </html>

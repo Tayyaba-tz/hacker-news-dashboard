@@ -14,6 +14,8 @@ WB.dashboard = (() => {
       ['Items loaded', String(items.length), WB.data.skipped ? `${WB.data.skipped} deleted or unavailable skipped` : 'All items readable']
     ];
     $('#kpis').innerHTML = cards.map(c => `<div class="kpi"><span>${c[0]}</span><b>${c[1]}</b><small>${c[2]}</small></div>`).join('');
+    const trend = [...items].sort((a, b) => (b.score || 0) - (a.score || 0)).slice(0, 5);
+    $('#trendList').innerHTML = trend.map(i => `<li><a href="${WB.hnLink(i.id)}" target="_blank" rel="noopener noreferrer">${esc(WB.plain(i.title || '(untitled)'))}</a><span class="trend-meta">${esc(i.by || 'unknown')} · ${fmt(i.descendants || 0)} comments</span></li>`).join('');
     WB.charts.topStories(items); WB.charts.categories(counts);
   }
   return { render };
