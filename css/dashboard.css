@@ -1,0 +1,44 @@
+.sidebar{width:232px;background:var(--side);color:#e8edf6;position:sticky;top:0;height:100vh;padding:1rem .6rem;display:flex;flex-direction:column;gap:.25rem;flex-shrink:0;transition:width .2s}
+.brand{display:flex;align-items:center;gap:.6rem;padding:.2rem .4rem 1rem;font-weight:600}
+.logo{background:var(--accent);color:#fff;border-radius:6px;padding:.15rem .4rem;font-size:.85rem}
+.sidebar nav{display:flex;flex-direction:column;gap:.2rem;flex:1}
+.sidebar nav button,.navbtn{display:flex;gap:.7rem;align-items:center;width:100%;background:none;border:0;border-left:3px solid transparent;color:inherit;font:inherit;padding:.55rem .6rem;border-radius:6px;cursor:pointer;text-align:left}
+.sidebar nav button:hover,.navbtn:hover{background:rgba(255,255,255,.08)}
+.sidebar nav button[aria-current=page]{background:rgba(255,255,255,.12);border-left-color:#ff8a4c;font-weight:600}
+body.collapsed .sidebar{width:64px}body.collapsed .lbl{display:none}
+.main{flex:1;min-width:0;padding:0 1.25rem 2rem}
+.topbar{display:flex;align-items:center;gap:.75rem;padding:.9rem 0;flex-wrap:wrap}
+.topbar h1{flex:1;min-width:8rem}.gsearch{width:220px}.menu{display:none}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem 1.1rem;margin-bottom:1rem;box-shadow:0 1px 2px rgba(15,31,61,.06)}
+.cardhead{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.5rem}
+.cardhead h2{margin:0;flex:1}.cardhead input{width:200px}
+.status{padding:.6rem .9rem;border-radius:8px;margin-bottom:1rem;background:var(--accent-t);display:flex;gap:.75rem;align-items:center}
+.status.error{background:#fde8e6;color:#7a1710}.status .btn{margin-left:auto}
+.filters{display:flex;gap:2rem;align-items:flex-start;flex-wrap:wrap}
+.field{position:relative;display:flex;flex-direction:column;gap:.3rem}.field label{font-weight:600;font-size:.85rem}
+.years{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.4rem}.actions{gap:.5rem}
+.results{position:absolute;top:4.1rem;left:0;right:0;z-index:20;margin:0;padding:.25rem;list-style:none;background:var(--card);border:1px solid var(--border);border-radius:8px;box-shadow:0 8px 24px rgba(15,31,61,.18);max-height:260px;overflow:auto}
+.results button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:.4rem .5rem;border-radius:5px;cursor:pointer}
+.results button:hover{background:var(--accent-t)}.pad{padding:.5rem}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.chip{background:var(--accent-t);color:var(--text);border:1px solid var(--border);border-radius:99px;padding:.15rem .6rem;font:inherit;font-size:.8rem;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.75rem;margin-bottom:1rem}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.8rem 1rem;display:flex;flex-direction:column}
+.kpi span{color:var(--muted);font-size:.82rem}.kpi b{font-size:1.45rem;line-height:1.3}.kpi small{color:var(--muted)}
+.chartbox{position:relative;height:340px}
+.tablewrap{overflow-x:auto}.tablewrap.tall{max-height:520px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:.5rem .7rem;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+th{position:sticky;top:0;background:var(--card)}th button{all:unset;cursor:pointer;font-weight:600}
+td.num,th.num{text-align:right}
+.pager{display:flex;gap:.75rem;align-items:center;justify-content:flex-end;margin-top:.75rem}
+.explist{list-style:none;margin:0 0 .75rem;padding:0}
+.explist li{padding:.7rem 0;border-bottom:1px solid var(--border);display:flex;gap:1rem;align-items:flex-start}
+.explist .info{flex:1}.explist p{margin:.2rem 0 0;color:var(--muted);font-size:.85rem}
+.prose{max-width:75ch}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}[data-theme=dark] .chip.on{color:#0b1220}
+.chartbox.small{height:260px}
+.badge{display:inline-block;background:var(--accent-t);border:1px solid var(--border);border-radius:99px;padding:0 .5rem;font-size:.75rem;margin-right:.4rem}
+td.title{white-space:normal;min-width:260px;max-width:480px}
+.live li{display:block}

@@ -1,0 +1,10 @@
+@media (max-width:1100px){}
+@media (max-width:860px){
+  .sidebar{position:fixed;z-index:50;left:0;transform:translateX(-100%);width:250px!important;transition:transform .2s}
+  body.open .sidebar{transform:none}body.collapsed .lbl{display:inline}
+  #collapse{display:none}.menu{display:inline-block}
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40}
+  .gsearch{width:100%;order:5}.main{padding:0 .8rem 2rem}
+  .chartbox{height:280px}.cardhead input{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
