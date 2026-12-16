@@ -4,7 +4,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#f5f7fa">
+    <script>try { var t = localStorage.getItem("hn-theme"); if (t) document.documentElement.dataset.theme = t } catch (e) { }</script>
+    <link rel="preconnect" href="https://hacker-news.firebaseio.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <title>Hacker News Dashboard</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/dashboard.css">
@@ -23,7 +25,7 @@
         <div class="sidebar-bottom"><i></i><span class="lbl">Public API · read only</span></div><button id="collapse"
             class="navbtn" aria-label="Collapse sidebar">« <span class="lbl">Collapse menu</span></button>
     </aside>
-    <div id="scrim" class="scrim" hidden></div>
+    <div id="scrim" class="scrim"></div>
     <div class="main">
         <header class="topbar"><button id="menuBtn" class="btn icon menu" aria-label="Open navigation menu">☰</button>
             <div class="heading"><small>HACKER NEWS / <span id="crumb">DASHBOARD</span></small>
@@ -31,8 +33,9 @@
             </div>
             <form id="globalSearch" class="gsearch" role="search"><label class="sr" for="gq">Search
                     stories</label><span>⌕</span><input id="gq" type="search" placeholder="Search stories…"><kbd>↵</kbd>
-            </form><span id="updated" class="updated">FETCHED: —</span><button id="refresh" class="btn">↻
-                Refresh</button><button id="theme" class="btn icon" aria-label="Toggle light or dark theme">◐</button>
+            </form><span id="updated" class="updated">FETCHED: —</span><button id="refresh" class="btn">↻ <span
+                    class="rtxt">Refresh</span></button><button id="theme" class="btn icon"
+                aria-label="Toggle light or dark theme">◐</button>
         </header>
         <div id="status" class="status" role="status" aria-live="polite" hidden></div>
         <form id="filters" class="filterbar" onsubmit="return false">
@@ -56,8 +59,10 @@
                                     <p>Points and comments across the highest-scoring stories</p>
                                 </div><span class="period-pill">● CURRENT FEED</span>
                             </div>
-                            <div class="chartbox"><canvas id="topChart" role="img"
-                                    aria-label="Bar chart comparing story points and comments"></canvas></div>
+                            <div class="chartbox scrollx">
+                                <div class="chartinner"><canvas id="topChart" role="img"
+                                        aria-label="Bar chart comparing story points and comments"></canvas></div>
+                            </div>
                         </section>
                         <div class="lower-grid">
                             <section class="card lower-card">
@@ -99,7 +104,13 @@
                         <div><small>BROWSE THE FEED</small>
                             <h2>Stories</h2>
                         </div><label class="sr" for="tq">Search title, author or domain</label><input id="tq"
-                            type="search" placeholder="Title, author or domain">
+                            type="search" placeholder="Title, author or domain"><label class="sr" for="tsort">Sort
+                            stories</label><select id="tsort" class="mobile-only">
+                            <option value="rank:asc">Feed order</option>
+                            <option value="score:desc">Most points</option>
+                            <option value="descendants:desc">Most comments</option>
+                            <option value="time:asc">Newest</option>
+                        </select>
                     </div>
                     <p id="tcount"></p>
                     <div class="tablewrap tall">
@@ -138,7 +149,7 @@
             </section>
         </main>
     </div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" async></script>
     <script src="js/utils.js" defer></script>
     <script src="js/api.js" defer></script>
     <script src="js/filters.js" defer></script>

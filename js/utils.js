@@ -1,7 +1,7 @@
 // Shared helpers. All modules live on the global WB namespace (no build step needed).
 window.WB = window.WB || {};
 WB.$ = (s, r = document) => r.querySelector(s);
-WB.esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+WB.esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // The API returns HTML-encoded titles/text: strip tags, decode entities, then escape again on output.
 WB.plain = html => { const t = document.createElement('textarea'); t.innerHTML = String(html ?? '').replace(/<[^>]*>/g, ' '); return t.value.trim(); };
 WB.fmt = v => (v == null || Number.isNaN(v)) ? 'N/A' : v.toLocaleString(undefined, { maximumFractionDigits: 1 });

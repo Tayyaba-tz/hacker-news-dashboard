@@ -10,7 +10,7 @@ Responsive dashboard in HTML5, CSS3 and vanilla JavaScript using the official **
 - Loading, empty and error states with Retry; request cancellation; 60 s item cache; light/dark theme; collapsible sidebar and mobile drawer
 
 ## Run
-Open `index.html` (internet required for the API and the Chart.js CDN). If the browser blocks anything, serve the folder: `python -m http.server 8000`.
+
 
 ## Notes
 - Feed endpoints return only IDs; items are fetched concurrently with `Promise.all`.

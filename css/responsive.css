@@ -1,147 +1,40 @@
-@media(max-width:1050px) {
-    .dashboard-layout {
-        grid-template-columns: minmax(0, 1fr) 195px
-    }
-
-    .main {
-        padding-left: 18px;
-        padding-right: 18px
-    }
-
-    .lower-grid {
-        grid-template-columns: 1fr 1fr
-    }
+@media(max-width:1199px){.c-lg{display:none}}                       /* Domain/Type columns need the room */
+@media(max-width:1050px){
+  .dashboard-layout{grid-template-columns:minmax(0,1fr)}
+  .metrics-rail{order:-1}
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 }
-
-@media(max-width:820px) {
-    .dashboard-layout {
-        grid-template-columns: 1fr
-    }
-
-    .metrics-rail {
-        order: -1
-    }
-
-    .kpis {
-        grid-template-columns: repeat(3, minmax(0, 1fr))
-    }
-
-    .updated {
-        display: none
-    }
-
-    .sidebar {
-        width: 205px;
-        min-width: 205px
-    }
-
-    .main {
-        width: calc(100% - 205px)
-    }
+@media(max-width:900px){                                            /* tablet + phone: drawer menu, card-style table */
+  .sidebar{position:fixed;inset:0 auto 0 0;height:100dvh;width:min(280px,84vw)!important;min-width:0!important;transform:translateX(-105%);transition:transform .2s;box-shadow:0 10px 30px #0006}
+  body.open .sidebar{transform:none}
+  body.collapsed .sidebar .lbl,body.collapsed .nav-caption{display:revert}
+  #collapse{display:none}
+  .menu{display:grid;place-items:center}
+  body.open .scrim{display:block;position:fixed;inset:0;background:#0009;z-index:40}
+  .updated{display:none}
+  .mobile-only{display:inline-block}
+  #dataTable thead{display:none}
+  #dataTable,#dataTable tbody,#dataTable tr{display:block;width:100%}
+  #dataTable tr{padding:8px 4px;border-bottom:1px solid var(--border)}
+  #dataTable td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 8px}
+  #dataTable td::before{content:attr(data-label);color:var(--muted);flex:none}
+  #dataTable td.title{display:block}#dataTable td.title::before{display:none}
+  #dataTable td[colspan]{display:block}
 }
-
-@media(max-width:650px) {
-    .sidebar {
-        position: fixed;
-        left: 0;
-        top: 0;
-        transform: translateX(-105%);
-        width: 255px !important;
-        min-width: 255px !important;
-        box-shadow: 0 10px 30px #0003;
-        transition: transform .2s
-    }
-
-    body.open .sidebar {
-        transform: translateX(0)
-    }
-
-    #collapse {
-        display: none
-    }
-
-    .menu {
-        display: grid
-    }
-
-    .scrim {
-        position: fixed;
-        inset: 0;
-        background: #0007;
-        z-index: 40
-    }
-
-    .main,
-    body.collapsed .main {
-        width: 100%;
-        padding: 0 12px 16px
-    }
-
-    .topbar {
-        min-height: 66px;
-        flex-wrap: wrap;
-        margin-bottom: 12px
-    }
-
-    .heading h1 {
-        font-size: 17px
-    }
-
-    .gsearch {
-        order: 5;
-        width: 100%;
-        margin-bottom: 8px
-    }
-
-    .refresh-btn {
-        font-size: 0
-    }
-
-    .filterbar {
-        display: block
-    }
-
-    .filterbar .field {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-top: 8px
-    }
-
-    .filterbar .field label {
-        margin: 0
-    }
-
-    .kpis {
-        grid-template-columns: repeat(2, minmax(0, 1fr))
-    }
-
-    .chartbox {
-        height: 230px
-    }
-
-    .lower-grid {
-        grid-template-columns: 1fr
-    }
-
-    .lower-card {
-        min-height: 0
-    }
-
-    .tablewrap.tall {
-        max-height: 65vh
-    }
-
-    .card {
-        padding: 13px;
-        margin-bottom: 10px
-    }
-}
-
-@media(prefers-reduced-motion:reduce) {
-    * {
-        scroll-behavior: auto !important;
-        transition: none !important;
-        animation: none !important
-    }
+@media(max-width:600px){
+  .main{padding:0 10px 14px}
+  .topbar{min-height:60px;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+  .heading h1{font-size:16px}
+  .gsearch{order:5;width:100%;margin-bottom:7px}
+  .rtxt{display:none}
+  .filterbar{display:block;padding-bottom:10px}
+  .filterbar .field{display:flex;align-items:center;gap:9px;margin-top:8px}.filterbar .field label{margin:0}
+  .chip{padding:5px 8px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .kpi{min-height:69px;padding:9px}.kpi b{font-size:18px}
+  .card{padding:12px;margin-bottom:9px}
+  .chartbox{height:220px}.chartbox.small{height:190px}
+  .lower-card{min-height:0}
+  .cardhead input,.cardhead select{width:100%}
+  .pager{justify-content:space-between}
 }

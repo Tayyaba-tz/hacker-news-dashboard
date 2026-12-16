@@ -29,8 +29,8 @@ WB.api = (() => {
     if (!Array.isArray(ids)) throw new Error('Unexpected response from the API.');
     const picked = ids.slice(0, count);
     const all = await Promise.all(picked.map(id => item(id, signal, force).catch(e => { if (e.name === 'AbortError') throw e; return null; })));
-    const items = [];
-    all.forEach((it, i) => { if (it && !it.deleted && !it.dead) items.push({ ...it, rank: i + 1 }); });
+    const items = [];                               // t/d/c: title, domain, category are decoded once here and reused
+    all.forEach((it, i) => { if (it && !it.deleted && !it.dead) items.push({ ...it, rank: i + 1, t: WB.plain(it.title) || '(untitled)', d: WB.domain(it), c: WB.category(it) }); });
     if (!items.length) throw new Error('The feed returned no readable items. Try again in a moment.');
     return { items, skipped: picked.length - items.length, fetched: new Date() };
   }
